@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Graduation Invitation — From First Day to Graduation Day</title>
+<meta name="description" content="An interactive graduation invitation: the journey from the first day on campus to the final cap toss." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&family=Caveat:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./style.css" />
+</head>
+<body class="is-locked">
+
+<!-- ============ ACT I — THE CAP ============ -->
+<section class="stage stage--intro" id="introStage">
+  <div class="intro-inner">
+    <button class="cap" id="capObject" aria-label="Open the invitation">
+      <span class="cap__shadow"></span>
+      <span class="cap__base"></span>
+      <span class="cap__board"></span>
+      <span class="cap__button"></span>
+      <span class="cap__tassel"><i></i><b></b></span>
+    </button>
+
+    <p class="intro-line" id="introLine">Every journey has a beginning.</p>
+    <p class="intro-hint" id="introHint">Tap to begin</p>
+  </div>
+</section>
+
+<!-- ============ ACT II — THE DIPLOMA ============ -->
+<section class="stage stage--diploma" id="diplomaStage" aria-hidden="true">
+  <div class="diploma" id="diploma">
+    <div class="diploma__sheet" id="diplomaSheet">
+      <div class="sheet__content" id="sheetContent">
+        <span class="eyebrow">[UNIVERSITY NAME]</span>
+        <h1>Welcome to the<br />Graduation Celebration</h1>
+        <div class="rule"></div>
+        <p>Today we celebrate years of hard work, unforgettable memories and a brand new beginning.</p>
+        <button class="btn btn--solid" id="beginJourney">Begin the Journey</button>
+      </div>
+      <span class="seal" aria-hidden="true"><i></i></span>
+    </div>
+
+    <div class="roll roll--left" id="rollLeft"></div>
+    <div class="roll roll--right" id="rollRight"></div>
+
+    <button class="ribbon" id="ribbon" aria-label="Untie the ribbon">
+      <span class="ribbon__band"></span>
+      <span class="ribbon__knot"></span>
+      <span class="ribbon__tail ribbon__tail--a"></span>
+      <span class="ribbon__tail ribbon__tail--b"></span>
+    </button>
+  </div>
+  <p class="intro-hint intro-hint--dark" id="ribbonHint">Click on Ribbon to pull it</p>
+</section>
+
+<!-- ============ THE SCROLLED STORY ============ -->
+<main id="story" hidden>
+
+  <!-- MEMORY BOOK + PHOTO JOURNEY -->
+  <!-- <section class="chapter chapter--book" id="chapterBook">
+    <div class="pin pin--book">
+      <div class="book" id="book">
+        <div class="book__pages">
+          <div class="spread" data-spread>
+            <figure class="photo"><span>[PHOTO 01]</span></figure>
+            <div class="spread__text">
+              <span class="script">where it began</span>
+              <h2>Where It All Started</h2>
+              <p>The first day felt uncertain. The journey turned out to be unforgettable.</p>
+            </div>
+          </div>
+          <div class="spread" data-spread>
+            <figure class="photo"><span>[PHOTO 02]</span></figure>
+            <div class="spread__text">
+              <span class="script">the ones who stayed</span>
+              <h2>The People Who Made It Special</h2>
+              <p>Strangers in a corridor became the reason the years felt short.</p>
+            </div>
+          </div>
+          <div class="spread" data-spread>
+            <figure class="photo"><span>[PHOTO 03]</span></figure>
+            <div class="spread__text">
+              <span class="script">3 a.m. again</span>
+              <h2>Late Nights, Big Dreams</h2>
+              <p>Cold coffee, open books, and a deadline that never blinked first.</p>
+            </div>
+          </div>
+          <div class="spread" data-spread>
+            <figure class="photo"><span>[PHOTO 04]</span></figure>
+            <div class="spread__text">
+              <span class="script">quietly learned</span>
+              <h2>Lessons Beyond The Classroom</h2>
+              <p>Some of the most important things were never on the syllabus.</p>
+            </div>
+          </div>
+          <div class="spread" data-spread>
+            <figure class="photo"><span>[PHOTO 05]</span></figure>
+            <div class="spread__text">
+              <span class="script">one last stretch</span>
+              <h2>Almost There</h2>
+              <p>The end stopped being a date on a calendar and became a feeling.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="book__cover" id="bookCover">
+          <div class="cover__plate">
+            <span class="cover__label">Memories</span>
+            <span class="cover__rule"></span>
+            <span class="cover__sub">Before The Cap</span>
+          </div>
+          <span class="cover__hint">Open the book</span>
+        </div>
+      </div>
+    </div>
+  </section> -->
+<section class="chapter chapter--book" id="chapterBook">
+  <div class="pin pin--book">
+    <div class="book" id="book">
+      <div class="book__pages">
+        
+        <!-- 1. Where it Began: Classic University Building (Old Architecture Vibe) -->
+        <div class="spread" data-spread>
+          <figure class="photo">
+            <img src="https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=800&auto=format&fit=crop" alt="The beginning - University Campus">
+          </figure>
+          <div class="spread__text">
+            <span class="script">where it began</span>
+            <h2>Where It All Started</h2>
+            <p>The first day felt uncertain. The journey turned out to be unforgettable.</p>
+          </div>
+        </div>
+
+        <!-- 2. The People: Friends sitting together (Candid & Warm Vibe) -->
+        <div class="spread" data-spread>
+          <figure class="photo">
+            <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?q=80&w=800&auto=format&fit=crop" alt="Friends and memories">
+          </figure>
+          <div class="spread__text">
+            <span class="script">the ones who stayed</span>
+            <h2>The People Who Made It Special</h2>
+            <p>Strangers in a corridor became the reason the years felt short.</p>
+          </div>
+        </div>
+
+        <!-- 3. Late Nights: Messy desk, laptop and coffee (Study Grind Vibe) -->
+        <div class="spread" data-spread>
+          <figure class="photo">
+            <img src="https://images.unsplash.com/photo-1515378960530-7c0da6231fb1?q=80&w=800&auto=format&fit=crop" alt="Late night study">
+          </figure>
+          <div class="spread__text">
+            <span class="script">3 a.m. again</span>
+            <h2>Late Nights, Big Dreams</h2>
+            <p>Cold coffee, open books, and a deadline that never blinked first.</p>
+          </div>
+        </div>
+
+        <!-- 4. Lessons: Library stacks / Aesthetic books -->
+        <div class="spread" data-spread>
+          <figure class="photo">
+            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=800&auto=format&fit=crop" alt="Library and books">
+          </figure>
+          <div class="spread__text">
+            <span class="script">quietly learned</span>
+            <h2>Lessons Beyond The Classroom</h2>
+            <p>Some of the most important things were never on the syllabus.</p>
+          </div>
+        </div>
+
+        <!-- 5. Almost There: Graduation vibes / Cap or Sunset over Campus -->
+        <div class="spread" data-spread>
+          <figure class="photo">
+            <img src="https://images.unsplash.com/photo-1544928147-79a2dbc1f389?q=80&w=800&auto=format&fit=crop" alt="Graduation closure">
+          </figure>
+          <div class="spread__text">
+            <span class="script">one last stretch</span>
+            <h2>Almost There</h2>
+            <p>The end stopped being a date on a calendar and became a feeling.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="book__cover" id="bookCover">
+        <div class="cover__plate">
+          <span class="cover__label">Memories</span>
+          <span class="cover__rule"></span>
+          <span class="cover__sub">Before The Cap</span>
+        </div>
+        <span class="cover__hint">Open the book</span>
+      </div>
+    </div>
+  </div>
+</section>
+  <!-- CAMPUS JOURNEY -->
+  <section class="chapter chapter--campus" id="chapterCampus">
+    <div class="pin pin--campus">
+      <div class="campus__image" id="campusImage"></div>
+      <div class="campus__veil"></div>
+      <div class="campus__path">
+        <ol class="milestones" id="milestones">
+          <li>First Day</li>
+          <li>First Semester</li>
+          <li>First Presentation</li>
+          <li>New Friendships</li>
+          <li>Biggest Challenge</li>
+          <li>Final Project</li>
+          <li>Last Day</li>
+          <li>Graduation Day</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRADUATION HALL -->
+  <section class="chapter chapter--hall" id="chapterHall">
+    <div class="pin pin--hall">
+      <div class="hall__image" id="hallImage"></div>
+      <div class="hall__dark" id="hallDark"></div>
+      <div class="hall__lights" id="hallLights"></div>
+      <div class="hall__screen" id="hallScreen">
+        <span class="screen__a">Graduation Day</span>
+        <span class="screen__b">Years of dedication.<br />One unforgettable moment.</span>
+      </div>
+      <div class="hall__graduate" id="hallGraduate"></div>
+      <div class="hall__spot" id="hallSpot"></div>
+      <div class="hall__certificate" id="hallCertificate"><span></span></div>
+      <div class="doors" id="doors">
+        <div class="door door--l"></div>
+        <div class="door door--r"></div>
+      </div>
+      <p class="hall__caption" id="hallCaption">The certificate is placed in her hands.</p>
+    </div>
+  </section>
+
+  <!-- CAP TOSS / SKY -->
+  <section class="chapter chapter--sky" id="chapterSky">
+    <div class="pin pin--sky">
+      <canvas id="capCanvas"></canvas>
+      <div class="sky__lines">
+        <p data-sky-line>One chapter ends.</p>
+        <p data-sky-line>Another begins.</p>
+        <p data-sky-line class="sky__final">Congratulations, Graduate.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVITATION CARD -->
+  <section class="chapter chapter--card" id="chapterCard">
+    <article class="invite" id="inviteCard">
+      <span class="invite__ribbon"></span>
+      <span class="eyebrow">You are invited to</span>
+      <h2 class="invite__name">[GRADUATE NAME]</h2>
+      <p class="invite__event">Graduation Celebration</p>
+      <div class="rule rule--center"></div>
+      <dl class="invite__meta">
+        <div><dt>Date</dt><dd>[DATE]</dd></div>
+        <div><dt>Time</dt><dd>[TIME]</dd></div>
+        <div><dt>Venue</dt><dd>[VENUE]</dd></div>
+      </dl>
+      <nav class="invite__actions">
+        <button class="btn" id="btnRsvp">RSVP</button>
+        <button class="btn" id="btnMap">View Location</button>
+        <button class="btn" id="btnCal">Add to Calendar</button>
+        <button class="btn" id="btnShare">Share Invitation</button>
+      </nav>
+      <p class="invite__note" id="inviteNote" role="status"></p>
+    </article>
+  </section>
+</main>
+
+<!-- RSVP -->
+<div class="modal" id="rsvpModal" hidden>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-label="RSVP">
+    <span class="eyebrow">Kindly respond</span>
+    <h3>Will you be joining us?</h3>
+    <div class="modal__choices">
+      <button class="btn btn--solid" data-rsvp="yes">Yes, I'll be there</button>
+      <button class="btn" data-rsvp="no">Sorry, I can't make it</button>
+    </div>
+    <p class="modal__confirm" id="rsvpConfirm"></p>
+    <button class="modal__close" id="rsvpClose" aria-label="Close">Close</button>
+  </div>
+</div>
+
+<button class="sound-toggle" id="soundToggle" aria-pressed="false">Sound off</button>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,742 @@
+/* ============================================================
+   Interactive Graduation Invitation — styles
+   Palette / type tokens
+   ============================================================ */
+:root {
+  --bg: #f7f5f0;
+  --ink: #171717;
+  --navy: #182536;
+  --red: #8f1d2c;
+  --champagne: #c7a76c;
+  --paper: #fffdf8;
+
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Inter", system-ui, sans-serif;
+  --script: "Caveat", cursive;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body.is-locked { overflow: hidden; height: 100%; }
+
+img { max-width: 100%; display: block; }
+
+/* ---------- shared type ---------- */
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--champagne);
+  display: block;
+}
+
+.rule {
+  width: 64px; height: 1px;
+  background: var(--champagne);
+  margin: 1.6rem 0;
+  opacity: 0.8;
+}
+.rule--center { margin-inline: auto; }
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 0.95rem 1.6rem;
+  background: transparent;
+  color: var(--navy);
+  border: 1px solid rgba(24, 37, 54, 0.28);
+  border-radius: 1px;
+  cursor: pointer;
+  transition: background 0.5s var(--ease), color 0.5s var(--ease), border-color 0.5s var(--ease);
+}
+.btn:hover { background: var(--navy); color: var(--paper); border-color: var(--navy); }
+.btn--solid { background: var(--red); border-color: var(--red); color: var(--paper); }
+.btn--solid:hover { background: #7a1725; border-color: #7a1725; }
+
+/* ============================================================
+   ACT I — intro stage & graduation cap
+   ============================================================ */
+.stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 20;
+}
+
+.stage--intro { background: var(--bg); }
+
+.intro-inner { text-align: center; padding: 2rem; }
+
+.cap {
+  position: relative;
+  width: 260px;
+  height: 150px;
+  margin: 0 auto;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: block;
+  perspective: 900px;
+}
+@media (max-width: 640px) { .cap { width: 200px; height: 125px; } }
+
+.cap__base {
+  position: absolute;
+  left: 50%; top: 58%;
+  width: 42%; height: 34%;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, #223145, #16202e);
+  clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
+  border-radius: 0 0 8px 8px;
+}
+.cap__board {
+  position: absolute;
+  left: 50%; top: 34%;
+  width: 100%; height: 44%;
+  transform: translateX(-50%) rotateX(66deg) rotate(45deg);
+  background: linear-gradient(140deg, #29394f 0%, #1b2838 46%, #101823 100%);
+  box-shadow: 0 22px 34px -18px rgba(23, 23, 23, 0.55);
+  border-radius: 3px;
+}
+.cap__button {
+  position: absolute;
+  left: 50%; top: 51%;
+  width: 12px; height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--champagne);
+  box-shadow: 0 1px 3px rgba(0,0,0,.4);
+}
+.cap__tassel { position: absolute; left: 50%; top: 52%; }
+.cap__tassel i {
+  position: absolute;
+  width: 74px; height: 1.5px;
+  background: var(--champagne);
+  transform-origin: left center;
+  transform: rotate(16deg);
+  display: block;
+}
+.cap__tassel b {
+  position: absolute;
+  left: 72px; top: 20px;
+  width: 9px; height: 34px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(180deg, var(--champagne), #a8874d);
+}
+.cap__shadow {
+  position: absolute;
+  left: 50%; bottom: -10px;
+  width: 55%; height: 16px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(23,23,23,0.26), rgba(23,23,23,0) 70%);
+}
+
+.intro-line {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  margin: 3.4rem 0 0;
+  opacity: 0;
+  color: var(--navy);
+}
+.intro-hint {
+  font-size: 0.64rem;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: rgba(23, 23, 23, 0.45);
+  margin-top: 2.6rem;
+  opacity: 0;
+}
+
+/* ============================================================
+   ACT II — diploma
+   ============================================================ */
+.stage--diploma {
+  background: var(--bg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 21;
+}
+.stage--diploma.is-live { pointer-events: auto; }
+
+.diploma {
+  position: relative;
+  width: min(880px, 88vw);
+  height: min(560px, 66vh);
+  display: grid;
+  place-items: center;
+}
+
+.diploma__sheet {
+  position: relative;
+  width: 44px;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 80% at 20% 0%, rgba(199,167,108,0.09), transparent 60%),
+    linear-gradient(180deg, #fffdf8, #f4efe4);
+  box-shadow:
+    0 30px 60px -30px rgba(23,23,23,0.4),
+    inset 0 0 0 1px rgba(23,23,23,0.06);
+}
+/* paper grain + subtle imperfection */
+.diploma__sheet::after {
+  content: "";
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(92deg, rgba(23,23,23,0.014) 0 2px, transparent 2px 5px),
+    radial-gradient(60% 40% at 80% 90%, rgba(143,29,44,0.035), transparent 70%);
+  pointer-events: none;
+}
+
+.sheet__content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  opacity: 0;
+}
+.sheet__content h1 { font-size: clamp(1.9rem, 5vw, 3.5rem); color: var(--navy); margin-top: 1.2rem; }
+.sheet__content p {
+  max-width: 46ch;
+  font-size: clamp(0.9rem, 1.4vw, 1rem);
+  line-height: 1.85;
+  font-weight: 300;
+  color: rgba(23,23,23,0.72);
+  margin: 0 0 2.4rem;
+}
+
+.seal {
+  position: absolute;
+  right: 8%; bottom: 9%;
+  width: 74px; height: 74px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #a8283a, var(--red) 55%, #6e1522);
+  box-shadow: inset 0 2px 6px rgba(255,255,255,0.22), 0 6px 14px -8px rgba(23,23,23,.6);
+  opacity: 0;
+  display: grid; place-items: center;
+}
+.seal i {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255,253,248,0.55);
+}
+@media (max-width: 640px) { .seal { width: 54px; height: 54px; right: 6%; bottom: 6%; } .seal i { width: 38px; height: 38px; } }
+
+.roll {
+  position: absolute;
+  top: 0;
+  width: 26px; height: 100%;
+  border-radius: 13px;
+  background: linear-gradient(90deg, #e6dfd0, #fffdf8 32%, #f2ecdf 70%, #ddd5c4);
+  box-shadow: 0 18px 34px -18px rgba(23,23,23,0.55);
+}
+.roll--left { left: calc(50% - 30px); }
+.roll--right { right: calc(50% - 30px); }
+
+/* ribbon */
+.ribbon {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: 130px; height: 130px;
+  background: none; border: 0; cursor: pointer;
+}
+.ribbon__band {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 34px; height: 190px;
+  margin: -95px 0 0 -17px;
+  background: linear-gradient(90deg, #6c1220, #a92435 45%, #7c1523);
+  box-shadow: 0 2px 10px -3px rgba(0,0,0,.5);
+}
+.ribbon__knot {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 30px; height: 22px;
+  margin: -11px 0 0 -15px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #b52a3c, #7d1524);
+}
+.ribbon__tail {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 15px; height: 74px;
+  background: linear-gradient(180deg, #a02333, #741320);
+  transform-origin: top center;
+}
+.ribbon__tail--a { transform: translate(-16px, 6px) rotate(16deg); }
+.ribbon__tail--b { transform: translate(2px, 6px) rotate(-14deg); }
+
+.intro-hint--dark { position: absolute; bottom: 8vh; }
+
+/* ============================================================
+   THE STORY — shared chapter shell
+   ============================================================ */
+.chapter { position: relative; width: 100%; }
+.pin {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.chapter--book { height: 620vh; background: var(--bg); }
+.chapter--campus { height: 560vh; }
+.chapter--hall { height: 640vh; }
+.chapter--sky { height: 420vh; }
+
+/* ============================================================
+   MEMORY BOOK
+   ============================================================ */
+.pin--book { display: grid; place-items: center; padding: 4vh 4vw; }
+
+.book {
+  position: relative;
+  width: min(1040px, 92vw);
+  height: min(620px, 80vh);
+  perspective: 2200px;
+  filter: drop-shadow(0 40px 60px rgba(23,23,23,0.22));
+}
+
+.book__pages {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #efe9dc 0%, var(--paper) 6%, var(--paper) 94%, #e8e1d2 100%);
+  box-shadow: inset 0 0 0 1px rgba(23,23,23,0.07);
+}
+.book__pages::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 0; bottom: 0; width: 60px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, rgba(23,23,23,0) 0%, rgba(23,23,23,0.10) 48%, rgba(23,23,23,0.10) 52%, rgba(23,23,23,0) 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.spread {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3.5rem);
+  padding: clamp(1.2rem, 3.4vw, 3rem);
+  opacity: 0;
+}
+.photo {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  max-height: 100%;
+  background:
+    linear-gradient(150deg, #e9e2d5, #d8cfbe);
+  box-shadow: 0 18px 34px -22px rgba(23,23,23,0.6), inset 0 0 0 10px rgba(255,253,248,0.9);
+  display: grid; place-items: center;
+  /* overflow: hidden; */
+}
+
+
+
+
+
+/* naya block */
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+
+
+
+.photo span {
+  font-size: 0.62rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: rgba(23,23,23,0.4);
+}
+.spread__text .script {
+  font-family: var(--script);
+  font-size: 1.5rem;
+  color: var(--red);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.spread__text h2 { font-size: clamp(1.4rem, 3.2vw, 2.5rem); color: var(--navy); }
+.spread__text p {
+  font-weight: 300;
+  line-height: 1.85;
+  color: rgba(23,23,23,0.7);
+  font-size: clamp(0.85rem, 1.2vw, 0.98rem);
+  margin-top: 1.2rem;
+  max-width: 34ch;
+}
+
+@media (max-width: 700px) {
+  .spread { grid-template-columns: 1fr; grid-template-rows: 1fr auto; text-align: center; }
+  .photo { aspect-ratio: 3 / 2; width: 100%; margin-inline: auto; }
+  .spread__text p { margin-inline: auto; }
+  .book__pages::before { display: none; }
+}
+
+.book__cover {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  background:
+    radial-gradient(120% 100% at 20% 10%, #2c2119, #17110d 70%);
+  box-shadow: inset 0 0 0 1px rgba(199,167,108,0.18), 0 30px 50px -30px rgba(0,0,0,.7);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 5;
+}
+.book__cover::after {
+  content: "";
+  position: absolute; inset: 22px;
+  border: 1px solid rgba(199,167,108,0.35);
+}
+.cover__plate { text-align: center; }
+.cover__label {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  color: var(--champagne);
+  display: block;
+  letter-spacing: 0.04em;
+}
+.cover__rule { display: block; width: 70px; height: 1px; background: rgba(199,167,108,0.6); margin: 1.4rem auto; }
+.cover__sub {
+  font-size: 0.64rem; letter-spacing: 0.4em; text-transform: uppercase;
+  color: rgba(199,167,108,0.75);
+}
+.cover__hint {
+  position: absolute; bottom: 8%;
+  font-size: 0.58rem; letter-spacing: 0.34em; text-transform: uppercase;
+  color: rgba(247,245,240,0.42);
+}
+
+/* ============================================================
+   CAMPUS
+   ============================================================ */
+.campus__image {
+  position: absolute; inset: -6%;
+  background: url("./img/campus.jpg") center/cover no-repeat;
+  will-change: transform;
+}
+.campus__veil {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(247,245,240,0.5), rgba(24,37,54,0.42));
+}
+.campus__path {
+  position: absolute; inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 8vh 6vw;
+}
+.milestones {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.5rem, 1.6vh, 1.1rem);
+  text-align: center;
+}
+.milestones li {
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 2.6vw, 2rem);
+  letter-spacing: 0.06em;
+  color: var(--paper);
+  opacity: 0;
+  text-shadow: 0 2px 18px rgba(0,0,0,0.4);
+}
+
+/* ============================================================
+   GRADUATION HALL
+   ============================================================ */
+.pin--hall { background: #05080c; }
+.hall__image {
+  position: absolute; inset: -4%;
+  background: url("./img/hall.jpg") center/cover no-repeat;
+  opacity: 0.18;
+  will-change: transform;
+}
+.hall__dark {
+  position: absolute; inset: 0;
+  background: radial-gradient(70% 60% at 50% 42%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.86) 100%);
+}
+.hall__lights {
+  position: absolute; left: 50%; top: -18%;
+  width: 90vw; height: 90vh;
+  transform: translateX(-50%);
+  background:
+    conic-gradient(from 200deg at 30% 0%, transparent 0 12deg, rgba(199,167,108,0.16) 16deg, transparent 22deg),
+    conic-gradient(from 138deg at 70% 0%, transparent 0 12deg, rgba(199,167,108,0.16) 16deg, transparent 22deg);
+  opacity: 0;
+  filter: blur(2px);
+}
+.hall__screen {
+  position: absolute;
+  left: 50%; top: 22%;
+  transform: translateX(-50%);
+  width: min(680px, 76vw);
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(180deg, #0d1420, #070b12);
+  box-shadow: inset 0 0 0 1px rgba(199,167,108,0.22), 0 0 70px -20px rgba(199,167,108,0.28);
+  display: grid; place-items: center;
+  text-align: center;
+  opacity: 0;
+  padding: 1rem;
+}
+.screen__a, .screen__b {
+  grid-area: 1 / 1;
+  font-family: var(--serif);
+  color: var(--paper);
+  opacity: 0;
+}
+.screen__a { font-size: clamp(1.6rem, 4.4vw, 3rem); letter-spacing: 0.03em; }
+.screen__b { font-size: clamp(0.95rem, 2.2vw, 1.5rem); line-height: 1.6; color: rgba(255,253,248,0.82); }
+
+.hall__graduate {
+  position: absolute;
+  left: 50%; bottom: 0;
+  width: min(210px, 34vw);
+  height: 62vh;
+  transform: translate(-50%, 30%) scale(0.7);
+  background: url("./img/graduate.png") bottom center/contain no-repeat;
+  opacity: 0;
+  filter: brightness(0.12) contrast(1.6);
+}
+.hall__spot {
+  position: absolute;
+  left: 50%; bottom: -18vh;
+  width: 70vw; height: 80vh;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 100%, rgba(199,167,108,0.28), rgba(199,167,108,0) 62%);
+  opacity: 0;
+}
+.hall__certificate {
+  position: absolute;
+  left: 50%; top: 56%;
+  width: min(190px, 40vw);
+  aspect-ratio: 3 / 2;
+  transform: translate(-50%, -50%) rotate(-4deg);
+  background: linear-gradient(160deg, #fffdf8, #eee7d8);
+  box-shadow: 0 0 60px -6px rgba(199,167,108,0.55), inset 0 0 0 1px rgba(23,23,23,0.08);
+  opacity: 0;
+  display: grid; place-items: center;
+}
+.hall__certificate span {
+  width: 62%; height: 1px; background: rgba(23,23,23,0.18);
+  box-shadow: 0 8px 0 rgba(23,23,23,0.12), 0 -8px 0 rgba(23,23,23,0.12);
+}
+.hall__caption {
+  position: absolute;
+  left: 50%; bottom: 8vh;
+  transform: translateX(-50%);
+  font-size: 0.64rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: rgba(255,253,248,0.6);
+  opacity: 0;
+  text-align: center;
+  width: 90%;
+}
+
+.doors { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.door {
+  position: absolute; top: 0; bottom: 0; width: 50.2%;
+  background: linear-gradient(180deg, #2a1d13, #140d08);
+  box-shadow: inset 0 0 0 1px rgba(199,167,108,0.22);
+}
+.door::after {
+  content: ""; position: absolute; inset: 6% 12%;
+  border: 1px solid rgba(199,167,108,0.28);
+}
+.door--l { left: 0; transform-origin: left center; }
+.door--r { right: 0; transform-origin: right center; }
+
+/* ============================================================
+   SKY / CAP TOSS
+   ============================================================ */
+.pin--sky {
+  background: linear-gradient(180deg, #0b1220 0%, #2a3a52 42%, #b99a68 88%, #f0e2c8 100%);
+}
+#capCanvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sky__lines {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  text-align: center;
+  padding: 2rem;
+}
+.sky__lines p {
+  grid-area: 1 / 1;
+  font-family: var(--serif);
+  font-size: clamp(1.8rem, 5.6vw, 4rem);
+  color: var(--paper);
+  opacity: 0;
+  margin: 0;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.35);
+}
+.sky__final { color: #fffdf8; }
+
+/* ============================================================
+   INVITATION CARD
+   ============================================================ */
+.chapter--card {
+  min-height: 100vh;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  padding: 12vh 5vw;
+}
+.invite {
+  position: relative;
+  width: min(620px, 100%);
+  background:
+    radial-gradient(100% 60% at 30% 0%, rgba(199,167,108,0.08), transparent 60%),
+    linear-gradient(180deg, var(--paper), #f5efe3);
+  box-shadow: 0 40px 70px -40px rgba(23,23,23,0.5), inset 0 0 0 1px rgba(23,23,23,0.07);
+  padding: clamp(2.4rem, 6vw, 4.5rem);
+  text-align: center;
+}
+.invite::after {
+  content: "";
+  position: absolute; inset: 14px;
+  border: 1px solid rgba(199,167,108,0.4);
+  pointer-events: none;
+}
+.invite__ribbon {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #7c1523, var(--red), #7c1523);
+}
+.invite__name {
+  font-size: clamp(2.2rem, 7vw, 3.6rem);
+  color: var(--navy);
+  margin: 1.4rem 0 0.6rem;
+}
+.invite__event {
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+  color: var(--red);
+  margin: 0;
+  letter-spacing: 0.04em;
+}
+.invite__meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+  margin: 0 0 2.6rem;
+}
+.invite__meta div { margin: 0; }
+.invite__meta dt {
+  font-size: 0.58rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: rgba(23,23,23,0.42); margin-bottom: 0.6rem;
+}
+.invite__meta dd {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  color: var(--navy);
+}
+.invite__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+}
+.invite__note {
+  min-height: 1.2rem;
+  margin: 1.8rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+@media (max-width: 560px) {
+  .invite__meta { grid-template-columns: 1fr; gap: 1.1rem; }
+  .invite__actions .btn { width: 100%; }
+}
+
+/* ============================================================
+   RSVP modal + sound
+   ============================================================ */
+.modal[hidden] { display: none; }
+.modal {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(24, 37, 54, 0.55);
+  display: grid; place-items: center;
+  padding: 5vw;
+  opacity: 0;
+}
+.modal__panel {
+  background: var(--paper);
+  padding: clamp(2rem, 5vw, 3.2rem);
+  width: min(460px, 100%);
+  text-align: center;
+  box-shadow: 0 40px 70px -40px rgba(0,0,0,0.6);
+}
+.modal__panel h3 { font-size: clamp(1.5rem, 4vw, 2.1rem); color: var(--navy); margin: 1rem 0 2rem; }
+.modal__choices { display: grid; gap: 0.7rem; }
+.modal__confirm {
+  font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--red); min-height: 1rem; margin: 1.6rem 0 0;
+}
+.modal__close {
+  margin-top: 1.4rem;
+  background: none; border: 0; cursor: pointer;
+  font-size: 0.6rem; letter-spacing: 0.3em; text-transform: uppercase;
+  color: rgba(23,23,23,0.45);
+}
+
+.sound-toggle {
+  position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 70;
+  background: rgba(255,253,248,0.82);
+  border: 1px solid rgba(23,23,23,0.14);
+  border-radius: 100px;
+  padding: 0.55rem 1rem;
+  font-size: 0.56rem; letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
+}
